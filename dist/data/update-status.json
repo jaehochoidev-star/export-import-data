@@ -2,16 +2,15 @@
   "version": 1,
   "sources": {
     "fred": {
-      "state": "failed",
-      "lastAttemptAt": "2026-11-28T08:39:02.423Z",
-      "lastSuccessAt": "2026-11-27T09:23:29.604Z",
-      "lastDataUpdatedAt": "2026-11-26T09:08:17.510Z",
-      "error": "collection_or_validation_failed",
-      "usingPreviousData": true
+      "state": "success",
+      "lastAttemptAt": "2026-11-29T08:15:58.397Z",
+      "lastSuccessAt": "2026-11-29T08:15:58.397Z",
+      "lastDataUpdatedAt": "2026-11-29T08:16:21.284Z",
+      "error": null
     },
     "worldbank": {
       "state": "failed",
-      "lastAttemptAt": "2026-11-28T08:39:25.053Z",
+      "lastAttemptAt": "2026-11-29T08:16:21.780Z",
       "lastSuccessAt": null,
       "lastDataUpdatedAt": "2026-10-03T05:59:38.021244+00:00",
       "error": "collection_or_validation_failed",
