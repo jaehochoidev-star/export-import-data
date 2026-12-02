@@ -2,19 +2,19 @@
   "mode": "live",
   "unit": "억 달러",
   "source": "ministry-report",
-  "updatedAt": "2026-11-02T06:57:21.908539+00:00",
+  "updatedAt": "2026-12-02T22:11:04.346731+00:00",
   "report": {
-    "title": "2026년 10월 수출입동향",
-    "publishedAt": "2026-11-01",
-    "firstMonth": "2025-10",
-    "lastMonth": "2026-10",
+    "title": "2026년 11월 수출입동향",
+    "publishedAt": "2026-12-01",
+    "firstMonth": "2025-11",
+    "lastMonth": "2026-11",
     "pages": [
       20,
       21
     ],
-    "url": "https://www.korea.kr/common/download.do?fileId=198581810&tblKey=GMN",
-    "policyUrl": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787411",
-    "sha256": "e78ea4dcb939da6a8dc7e01cb6b00e92374c8d29601b50486612ea3d5fe53a0f"
+    "url": "https://www.korea.kr/common/download.do?fileId=198600174&tblKey=GMN",
+    "policyUrl": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791678",
+    "sha256": "66f6f1e844fb8047e2732ae4bcfdde5c68919fd664ffca1d0da245ca0ca06b48"
   },
   "products": [
     {
@@ -215,14 +215,20 @@
         },
         {
           "month": "2026-09",
-          "exports": 602.95,
+          "exports": 602.96,
           "reportedYoy": 262.8,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
-          "exports": 564.38,
+          "exports": 564.37,
           "reportedYoy": 259.4,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 629.77,
+          "reportedYoy": 264.9,
           "sourceId": "ministry-report"
         }
       ]
@@ -434,6 +440,12 @@
           "exports": 58.53,
           "reportedYoy": 496.6,
           "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 71.31,
+          "reportedYoy": 410.3,
+          "sourceId": "ministry-report"
         }
       ]
     },
@@ -611,38 +623,44 @@
         },
         {
           "month": "2026-05",
-          "exports": 52.0,
-          "reportedYoy": 45.2,
+          "exports": 51.75,
+          "reportedYoy": 44.5,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-06",
-          "exports": 54.12,
-          "reportedYoy": 45.0,
+          "exports": 54.2,
+          "reportedYoy": 45.2,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-07",
-          "exports": 61.04,
-          "reportedYoy": 44.1,
+          "exports": 61.23,
+          "reportedYoy": 44.6,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-08",
-          "exports": 69.54,
-          "reportedYoy": 67.9,
+          "exports": 70.2,
+          "reportedYoy": 69.5,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-09",
-          "exports": 73.13,
-          "reportedYoy": 74.1,
+          "exports": 75.8,
+          "reportedYoy": 80.5,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
-          "exports": 69.19,
-          "reportedYoy": 80.0,
+          "exports": 70.58,
+          "reportedYoy": 83.6,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 61.18,
+          "reportedYoy": 86.7,
           "sourceId": "ministry-report"
         }
       ]
@@ -803,56 +821,62 @@
         },
         {
           "month": "2026-02",
-          "exports": 33.97,
+          "exports": 33.98,
           "reportedYoy": -13.7,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-03",
-          "exports": 40.25,
-          "reportedYoy": 10.1,
+          "exports": 40.26,
+          "reportedYoy": 10.2,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-04",
-          "exports": 41.14,
+          "exports": 41.12,
           "reportedYoy": 8.4,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-05",
-          "exports": 36.78,
+          "exports": 36.77,
           "reportedYoy": 10.5,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-06",
-          "exports": 40.31,
+          "exports": 40.32,
           "reportedYoy": 17.6,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-07",
-          "exports": 42.18,
-          "reportedYoy": 11.1,
+          "exports": 42.2,
+          "reportedYoy": 11.2,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-08",
-          "exports": 38.99,
-          "reportedYoy": 13.3,
+          "exports": 39.02,
+          "reportedYoy": 13.4,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-09",
-          "exports": 39.78,
-          "reportedYoy": 5.8,
+          "exports": 40.07,
+          "reportedYoy": 6.6,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
-          "exports": 40.02,
-          "reportedYoy": 27.5,
+          "exports": 40.35,
+          "reportedYoy": 28.5,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 42.6,
+          "reportedYoy": 36.8,
           "sourceId": "ministry-report"
         }
       ]
@@ -1043,8 +1067,8 @@
         },
         {
           "month": "2026-07",
-          "exports": 62.18,
-          "reportedYoy": 6.7,
+          "exports": 62.17,
+          "reportedYoy": 6.6,
           "sourceId": "ministry-report"
         },
         {
@@ -1055,14 +1079,20 @@
         },
         {
           "month": "2026-09",
-          "exports": 60.52,
+          "exports": 60.51,
           "reportedYoy": -5.5,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
-          "exports": 65.49,
-          "reportedYoy": 18.1,
+          "exports": 65.41,
+          "reportedYoy": 18.0,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 62.27,
+          "reportedYoy": -2.8,
           "sourceId": "ministry-report"
         }
       ]
@@ -1217,25 +1247,25 @@
         },
         {
           "month": "2026-01",
-          "exports": 37.15,
+          "exports": 37.16,
           "reportedYoy": 8.5,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-02",
-          "exports": 32.75,
-          "reportedYoy": -16.2,
+          "exports": 32.78,
+          "reportedYoy": -16.1,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-03",
-          "exports": 38.92,
+          "exports": 38.93,
           "reportedYoy": -6.4,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-04",
-          "exports": 42.05,
+          "exports": 42.04,
           "reportedYoy": -2.7,
           "sourceId": "ministry-report"
         },
@@ -1259,13 +1289,13 @@
         },
         {
           "month": "2026-08",
-          "exports": 35.23,
+          "exports": 35.24,
           "reportedYoy": 1.7,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-09",
-          "exports": 40.74,
+          "exports": 40.73,
           "reportedYoy": -3.2,
           "sourceId": "ministry-report"
         },
@@ -1273,6 +1303,12 @@
           "month": "2026-10",
           "exports": 41.31,
           "reportedYoy": 23.7,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 42.06,
+          "reportedYoy": 10.1,
           "sourceId": "ministry-report"
         }
       ]
@@ -1470,19 +1506,25 @@
         {
           "month": "2026-08",
           "exports": 21.08,
-          "reportedYoy": 7.9,
+          "reportedYoy": 8.0,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-09",
-          "exports": 22.39,
+          "exports": 22.38,
           "reportedYoy": 3.2,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
-          "exports": 22.93,
+          "exports": 22.91,
           "reportedYoy": 22.3,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 22.35,
+          "reportedYoy": 22.8,
           "sourceId": "ministry-report"
         }
       ]
@@ -1644,7 +1686,7 @@
         {
           "month": "2026-02",
           "exports": 14.32,
-          "reportedYoy": -22.9,
+          "reportedYoy": -22.8,
           "sourceId": "ministry-report"
         },
         {
@@ -1674,7 +1716,7 @@
         {
           "month": "2026-07",
           "exports": 19.46,
-          "reportedYoy": 1.9,
+          "reportedYoy": 2.0,
           "sourceId": "ministry-report"
         },
         {
@@ -1691,8 +1733,14 @@
         },
         {
           "month": "2026-10",
-          "exports": 17.35,
-          "reportedYoy": 15.0,
+          "exports": 17.36,
+          "reportedYoy": 15.1,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 16.99,
+          "reportedYoy": 8.9,
           "sourceId": "ministry-report"
         }
       ]
@@ -1901,8 +1949,14 @@
         },
         {
           "month": "2026-10",
-          "exports": 19.1,
+          "exports": 19.11,
           "reportedYoy": 29.3,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 18.14,
+          "reportedYoy": 25.7,
           "sourceId": "ministry-report"
         }
       ]
@@ -2105,14 +2159,20 @@
         },
         {
           "month": "2026-09",
-          "exports": 37.58,
-          "reportedYoy": 29.9,
+          "exports": 37.11,
+          "reportedYoy": 28.3,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
-          "exports": 26.44,
+          "exports": 26.47,
           "reportedYoy": -43.6,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 24.99,
+          "reportedYoy": 34.8,
           "sourceId": "ministry-report"
         }
       ]
@@ -2309,20 +2369,26 @@
         },
         {
           "month": "2026-08",
-          "exports": 18.86,
+          "exports": 18.85,
           "reportedYoy": 21.3,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-09",
-          "exports": 21.44,
-          "reportedYoy": 23.4,
+          "exports": 21.41,
+          "reportedYoy": 23.2,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
           "exports": 19.48,
           "reportedYoy": 6.7,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 17.64,
+          "reportedYoy": 2.4,
           "sourceId": "ministry-report"
         }
       ]
@@ -2507,32 +2573,38 @@
         },
         {
           "month": "2026-06",
-          "exports": 19.13,
+          "exports": 19.12,
           "reportedYoy": 13.8,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-07",
-          "exports": 15.68,
-          "reportedYoy": 29.9,
+          "exports": 15.62,
+          "reportedYoy": 29.4,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-08",
-          "exports": 14.1,
-          "reportedYoy": 22.3,
+          "exports": 14.08,
+          "reportedYoy": 22.1,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-09",
-          "exports": 15.47,
-          "reportedYoy": -8.6,
+          "exports": 15.44,
+          "reportedYoy": -8.8,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
-          "exports": 15.3,
+          "exports": 15.29,
           "reportedYoy": 30.2,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 13.31,
+          "reportedYoy": -9.2,
           "sourceId": "ministry-report"
         }
       ]
@@ -2730,7 +2802,7 @@
         {
           "month": "2026-08",
           "exports": 7.46,
-          "reportedYoy": -0.4,
+          "reportedYoy": -0.5,
           "sourceId": "ministry-report"
         },
         {
@@ -2743,6 +2815,12 @@
           "month": "2026-10",
           "exports": 9.62,
           "reportedYoy": 24.7,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 9.41,
+          "reportedYoy": 5.2,
           "sourceId": "ministry-report"
         }
       ]
@@ -2939,7 +3017,7 @@
         },
         {
           "month": "2026-08",
-          "exports": 6.0,
+          "exports": 6.01,
           "reportedYoy": 23.8,
           "sourceId": "ministry-report"
         },
@@ -2953,6 +3031,12 @@
           "month": "2026-10",
           "exports": 7.41,
           "reportedYoy": 38.4,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 8.25,
+          "reportedYoy": 22.7,
           "sourceId": "ministry-report"
         }
       ]
@@ -3144,18 +3228,18 @@
         {
           "month": "2026-07",
           "exports": 6.02,
-          "reportedYoy": -5.4,
+          "reportedYoy": -5.5,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-08",
-          "exports": 5.2,
-          "reportedYoy": -2.0,
+          "exports": 5.16,
+          "reportedYoy": -2.7,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-09",
-          "exports": 5.96,
+          "exports": 5.95,
           "reportedYoy": -13.2,
           "sourceId": "ministry-report"
         },
@@ -3163,6 +3247,12 @@
           "month": "2026-10",
           "exports": 5.87,
           "reportedYoy": 6.4,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 5.72,
+          "reportedYoy": 2.1,
           "sourceId": "ministry-report"
         }
       ]
@@ -3239,26 +3329,32 @@
         },
         {
           "month": "2026-07",
-          "exports": 17.2,
+          "exports": 17.19,
           "reportedYoy": 9.2,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-08",
-          "exports": 15.01,
-          "reportedYoy": 16.3,
+          "exports": 15.0,
+          "reportedYoy": 16.2,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-09",
-          "exports": 18.26,
-          "reportedYoy": 23.4,
+          "exports": 18.25,
+          "reportedYoy": 23.3,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
           "exports": 19.89,
           "reportedYoy": 74.0,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 19.62,
+          "reportedYoy": 53.0,
           "sourceId": "ministry-report"
         }
       ]
@@ -3299,7 +3395,7 @@
         },
         {
           "month": "2026-01",
-          "exports": 14.07,
+          "exports": 14.08,
           "reportedYoy": 40.7,
           "sourceId": "ministry-report"
         },
@@ -3323,20 +3419,20 @@
         },
         {
           "month": "2026-05",
-          "exports": 16.78,
+          "exports": 16.77,
           "reportedYoy": 42.5,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-06",
           "exports": 18.26,
-          "reportedYoy": 46.6,
+          "reportedYoy": 46.5,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-07",
-          "exports": 17.39,
-          "reportedYoy": 24.7,
+          "exports": 17.4,
+          "reportedYoy": 24.8,
           "sourceId": "ministry-report"
         },
         {
@@ -3347,14 +3443,20 @@
         },
         {
           "month": "2026-09",
-          "exports": 17.42,
-          "reportedYoy": 34.0,
+          "exports": 17.41,
+          "reportedYoy": 33.9,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
           "exports": 16.72,
           "reportedYoy": 37.7,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 16.21,
+          "reportedYoy": 28.9,
           "sourceId": "ministry-report"
         }
       ]
@@ -3557,14 +3659,20 @@
         },
         {
           "month": "2026-09",
-          "exports": 11.07,
-          "reportedYoy": -4.7,
+          "exports": 11.03,
+          "reportedYoy": -5.1,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
           "exports": 11.05,
-          "reportedYoy": 11.6,
+          "reportedYoy": 11.5,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 11.92,
+          "reportedYoy": 15.2,
           "sourceId": "ministry-report"
         }
       ]
@@ -3720,7 +3828,7 @@
         {
           "month": "2026-01",
           "exports": 10.24,
-          "reportedYoy": 36.0,
+          "reportedYoy": 35.9,
           "sourceId": "ministry-report"
         },
         {
@@ -3761,20 +3869,26 @@
         },
         {
           "month": "2026-08",
-          "exports": 13.01,
-          "reportedYoy": 50.8,
+          "exports": 12.08,
+          "reportedYoy": 40.0,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-09",
           "exports": 15.06,
-          "reportedYoy": 31.4,
+          "reportedYoy": 31.3,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
-          "exports": 14.44,
-          "reportedYoy": 57.5,
+          "exports": 14.17,
+          "reportedYoy": 54.5,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 14.46,
+          "reportedYoy": 52.8,
           "sourceId": "ministry-report"
         }
       ]
@@ -3845,8 +3959,8 @@
         },
         {
           "month": "2026-06",
-          "exports": 7.24,
-          "reportedYoy": -4.6,
+          "exports": 7.22,
+          "reportedYoy": -4.9,
           "sourceId": "ministry-report"
         },
         {
@@ -3857,20 +3971,26 @@
         },
         {
           "month": "2026-08",
-          "exports": 6.42,
-          "reportedYoy": -4.1,
+          "exports": 6.4,
+          "reportedYoy": -4.3,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-09",
-          "exports": 7.26,
-          "reportedYoy": -5.1,
+          "exports": 7.23,
+          "reportedYoy": -5.6,
           "sourceId": "ministry-report"
         },
         {
           "month": "2026-10",
           "exports": 7.47,
           "reportedYoy": -13.4,
+          "sourceId": "ministry-report"
+        },
+        {
+          "month": "2026-11",
+          "exports": 8.23,
+          "reportedYoy": -13.2,
           "sourceId": "ministry-report"
         }
       ]
