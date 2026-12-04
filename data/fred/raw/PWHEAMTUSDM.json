@@ -3,15 +3,15 @@
     "id": "PWHEAMTUSDM",
     "title": "Global price of Wheat",
     "observation_start": "1992-01-01",
-    "observation_end": "2026-09-01",
+    "observation_end": "2026-10-01",
     "frequency": "Monthly",
     "frequency_short": "M",
     "units": "U.S. Dollars per Metric Ton",
     "units_short": "U.S. $ per Metric Ton",
     "seasonal_adjustment": "Not Seasonally Adjusted",
     "seasonal_adjustment_short": "NSA",
-    "last_updated": "2026-10-22 14:26:35-05",
-    "popularity": 60,
+    "last_updated": "2026-12-01 10:58:39-06",
+    "popularity": 56,
     "notes": "Value represents the benchmark prices which are representative of the global market. They are determined by the largest exporter of a given commodity. Prices are period averages in nominal U.S. dollars.\n\nCopyright © 2016, International Monetary Fund. Reprinted with permission. Complete terms of use and contact details are available at http://www.imf.org/external/terms.htm."
   },
   "observations": [
@@ -1940,6 +1940,12 @@
       "realtime_end": "2026-11-06",
       "date": "2026-09-01",
       "value": "246.85180245"
+    },
+    {
+      "realtime_start": "2026-12-03",
+      "realtime_end": "2026-12-03",
+      "date": "2026-10-01",
+      "value": "217.4910908317"
     }
   ]
 }
