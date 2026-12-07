@@ -3,14 +3,14 @@
   "sources": {
     "fred": {
       "state": "success",
-      "lastAttemptAt": "2026-12-06T08:29:40.352Z",
-      "lastSuccessAt": "2026-12-06T08:29:40.352Z",
+      "lastAttemptAt": "2026-12-07T09:23:03.163Z",
+      "lastSuccessAt": "2026-12-07T09:23:03.163Z",
       "lastDataUpdatedAt": "2026-12-05T08:45:11.103Z",
       "error": null
     },
     "worldbank": {
       "state": "failed",
-      "lastAttemptAt": "2026-12-06T08:30:05.337Z",
+      "lastAttemptAt": "2026-12-07T09:23:29.671Z",
       "lastSuccessAt": null,
       "lastDataUpdatedAt": "2026-10-03T05:59:38.021244+00:00",
       "error": "collection_or_validation_failed",
