@@ -3,14 +3,14 @@
     "id": "DEXKOUS",
     "title": "South Korean Won to U.S. Dollar Spot Exchange Rate",
     "observation_start": "1981-04-13",
-    "observation_end": "2026-11-23",
+    "observation_end": "2026-12-04",
     "frequency": "Daily",
     "frequency_short": "D",
     "units": "South Korean Won to One U.S. Dollar",
     "units_short": "South Korean Won to  1 U.S. $",
     "seasonal_adjustment": "Not Seasonally Adjusted",
     "seasonal_adjustment_short": "NSA",
-    "last_updated": "2026-11-30 15:16:33-06",
+    "last_updated": "2026-12-08 15:16:24-06",
     "popularity": 67,
     "notes": "data source (https://www.federalreserve.gov/apps/ContactUs/feedback.aspx?refurl=/releases/h10/%). For questions on FRED functionality, please contact us here (https://fred.stlouisfed.org/contactus/).</p>"
   },
@@ -42110,6 +42110,60 @@
       "realtime_end": "2026-12-01",
       "date": "2026-11-23",
       "value": "1343.12"
+    },
+    {
+      "realtime_start": "2026-12-09",
+      "realtime_end": "2026-12-09",
+      "date": "2026-11-24",
+      "value": "1344.73"
+    },
+    {
+      "realtime_start": "2026-12-09",
+      "realtime_end": "2026-12-09",
+      "date": "2026-11-25",
+      "value": "1346.72"
+    },
+    {
+      "realtime_start": "2026-12-09",
+      "realtime_end": "2026-12-09",
+      "date": "2026-11-26",
+      "value": "."
+    },
+    {
+      "realtime_start": "2026-12-09",
+      "realtime_end": "2026-12-09",
+      "date": "2026-11-27",
+      "value": "1332.74"
+    },
+    {
+      "realtime_start": "2026-12-09",
+      "realtime_end": "2026-12-09",
+      "date": "2026-11-30",
+      "value": "1326.2"
+    },
+    {
+      "realtime_start": "2026-12-09",
+      "realtime_end": "2026-12-09",
+      "date": "2026-12-01",
+      "value": "1326.76"
+    },
+    {
+      "realtime_start": "2026-12-09",
+      "realtime_end": "2026-12-09",
+      "date": "2026-12-02",
+      "value": "1326.13"
+    },
+    {
+      "realtime_start": "2026-12-09",
+      "realtime_end": "2026-12-09",
+      "date": "2026-12-03",
+      "value": "1319.51"
+    },
+    {
+      "realtime_start": "2026-12-09",
+      "realtime_end": "2026-12-09",
+      "date": "2026-12-04",
+      "value": "1317.46"
     }
   ]
 }
