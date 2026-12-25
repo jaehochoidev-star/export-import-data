@@ -11,7 +11,15 @@ worldbank=module('fetch-worldbank')
 
 class Recovery(unittest.TestCase):
     def setUp(self):
-        self.previous=json.loads((ROOT/'dist/data/customs.json').read_text())
+        # Frozen synthetic history, independent of new production publications.
+        rows=[]
+        for serial in range(2024*12,2026*12+12):
+            month=customs.month_name(serial)
+            for window in ([10] if month=='2026-12' else [10,20,30]):
+                rows.append({'month':month,'window':window,'values':{
+                    product['id']:1000*(index+1)*window for index,product in enumerate(customs.PRODUCTS)}})
+        self.previous={'status':'live','unit':'천 달러','products':customs.PRODUCTS,
+                       'updatedAt':'2026-12-13T00:00:00+09:00','rows':rows}
         self.today=datetime(2026,12,22,10,tzinfo=timezone(timedelta(hours=9)))
         self.previous['collection']={'rotation':7}
         self.by_month={}

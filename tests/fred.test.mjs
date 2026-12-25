@@ -70,7 +70,7 @@ test('INDPRO 2017 to 2022 base migration replaces the whole series and keeps an 
 
 test('FRED collector end-to-end commits the complete new base and archived old vintage with mocked API',async()=>{
  const {mkdtemp,mkdir,writeFile,rm}=await import('node:fs/promises');
- const {tmpdir}=await import('node:os');const {join,resolve}=await import('node:path');const {spawnSync}=await import('node:child_process');
+ const {tmpdir}=await import('node:os');const {join,resolve}=await import('node:path');const {spawnSync}=await import('node:child_process');const {pathToFileURL}=await import('node:url');
  const root=await mkdtemp(join(tmpdir(),'fred-rebase-'));
  try{
   for(const dir of ['config','data/fred/raw','dist/data'])await mkdir(join(root,dir),{recursive:true});
@@ -83,7 +83,7 @@ test('FRED collector end-to-end commits the complete new base and archived old v
   await writeFile(join(root,'data/fred/raw/INDPRO.json'),JSON.stringify(raw));
   const mock=join(root,'mock.mjs');
   await writeFile(mock,`globalThis.setTimeout=(f)=>{queueMicrotask(f);return 0};globalThis.fetch=async url=>{const id=url.searchParams.get('series_id'),settings=${JSON.stringify(settings)};const s=settings.find(x=>x.id===id);if(!s)throw Error('Unknown id');const values={DGS2:'3',DGS10:'4',T10Y2Y:'1',INDPRO:'100'};const rows=[{date:'2000-01-01',value:values[id]},{date:'2000-02-01',value:values[id]}];return {ok:true,status:200,json:async()=>url.pathname.endsWith('/observations')?{count:2,observations:rows}:{seriess:[{id,title:id,frequency_short:s.frequency,units:s.units,seasonal_adjustment_short:s.adjustment||'NSA'}]}}};`);
-  const r=spawnSync(process.execPath,['--import',mock,resolve('scripts/fetch-fred.mjs')],{cwd:root,env:{...process.env,FRED_API_KEY:'offline-placeholder'},encoding:'utf8',timeout:20000});
+  const r=spawnSync(process.execPath,['--import',pathToFileURL(mock).href,resolve('scripts/fetch-fred.mjs')],{cwd:root,env:{...process.env,FRED_API_KEY:'offline-placeholder'},encoding:'utf8',timeout:20000});
   assert.equal(r.status,0,r.stderr);
   const result=JSON.parse(await readFile(join(root,'data/fred.json'),'utf8'));
   assert.equal(result.series.find(s=>s.id==='INDPRO').units,'Index 2022=100');
