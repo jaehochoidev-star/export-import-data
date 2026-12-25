@@ -46,3 +46,13 @@ test('official archive reproduces user signal board and semiconductor-excluded t
  assert.equal((html.match(/class="signal-spark"/g)||[]).length,12);
  assert.ok(!/NaN|undefined|Infinity/.test(html));
 });
+
+test('Customs latest date and partial status are disclosed without hiding archived rows',async()=>{
+ const {customsStatus}=await import('../dist/customs.js');
+ const rows=[{month:'2026-12',window:10},{month:'2026-12',window:20}];
+ assert.match(customsStatus({rows}),/최근 수집 상태 미확인/);
+ const partial={rows,collection:{state:'partial',currentVerified:true,expectedMonth:'2026-12',expectedWindow:20,lastAttemptAt:'2026-12-22T10:00:00+09:00',failedMonths:['2024-08']}};
+ const html=customsStatus(partial);
+ assert.match(html,/최신 발표 확인/);assert.match(html,/2024-08/);assert.match(html,/1~20일/);
+ assert.match(customsStatus({...partial,collection:{...partial.collection,currentVerified:false}}),/갱신 미완료/);
+});

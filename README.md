@@ -30,7 +30,7 @@ GitHub Actions `Publish dashboard`:
 - 수동 `Run workflow`: 두 자료를 갱신한 뒤 저장·배포합니다.
 - `main` 코드 push: 저장된 데이터로 검사·배포합니다. 외부 자료는 다시 수집하지 않습니다.
 
-봇 push는 다음 workflow를 자동 실행하지 않으므로, 데이터를 저장한 같은 실행에서 직접 배포합니다. 새 자료를 찾지 못하거나 검증에 실패하면 push·배포하지 않아 기존 공개 자료를 유지합니다. 공개 저장소의 예약 실행은 GitHub 정책에 따라 비활성화될 수 있으므로 Actions 실패·비활성 상태를 확인하세요. 예약 시간은 실행 대기열에 따라 지연될 수 있습니다.
+봇 push는 다음 workflow를 자동 실행하지 않으므로, 데이터를 저장한 같은 실행에서 직접 배포합니다. 산업통상부나 전체 결과 검증 실패 시 push·배포하지 않아 기존 자료를 유지합니다. 관세청 월별 재조회 실패는 검증된 자료와 실패 상태만 저장·배포하며, 기존 누적값을 삭제하지 않습니다. 공개 저장소의 예약 실행은 GitHub 정책에 따라 비활성화될 수 있으므로 Actions 실패·비활성 상태를 확인하세요. 예약 시간은 실행 대기열에 따라 지연될 수 있습니다.
 
 산업통상부 추출기는 현재 연간 합계+13개월 형식을 지원합니다. 표 형식이 달라지면 잘못된 수치를 저장하지 않고 실패합니다. 수동 복구 시 `config/report.json`의 검증된 보고서 설정을 수정하고 `python scripts/fetch-report.py`를 실행할 수 있습니다.
 
@@ -40,7 +40,7 @@ GitHub Actions `Publish dashboard`:
 2. 저장소 Settings → Secrets and variables → Actions → New repository secret에 `CUSTOMS_API_KEY`라는 이름으로 공공데이터포털 인증키를 등록합니다. 키는 소스코드나 채팅에 넣지 않습니다.
 3. Actions → Publish dashboard → Run workflow를 실행합니다.
 
-최초 조회는 2024년 1월부터입니다. 관세청 API는 매월 11일·21일·익월 1일에 각각 1~10일·1~20일·월 전체를 제공합니다. 매번 저장된 전체 기간을 다시 조회하여 정정 내역도 반영합니다. 2026년 9월 13일 실제 API 연결과 97개 누적기간의 저장·배포를 확인했습니다. API 응답 형식이 명세와 다르면 기존 자료를 보존하고 실패합니다.
+최초 조회는 2024년 1월부터입니다. 관세청 API는 매월 11일·21일·익월 1일에 각각 1~10일·1~20일·월 전체를 제공합니다. 정기 실행은 현재 월과 직전 2개월을 우선 확인하고 누락 이력과 오래된 월을 순환 재조회합니다. 개별 월 실패 시 기존 값을 보존하고 최신 검증 완료된 월은 계속 반영합니다. 전체 이력의 정정 확인은 로컬에서 `python scripts/fetch-customs.py --full-refresh`로 수행할 수 있습니다. 화면에 최신 발표 확인 여부와 미수집 월을 표시합니다. 2026년 9월 13일 실제 API 연결과 97개 누적기간의 저장·배포를 확인했습니다. API 응답 형식이 명세와 다르면 기존 자료를 보존하고 실패합니다.
 
 현재 관세청은 수출 API를 연결합니다. KOSIS는 별도의 공식 지수를 사용하며, KOSIS 키로 관세청 API를 호출할 수 없습니다.
 
@@ -85,9 +85,9 @@ GitHub Actions `Publish dashboard`:
 
 ### FRED 확장 및 세계은행 은 가격
 
-- FRED 15개 시리즈: 기존 10개에 DEXKOUS, DTWEXBGS, DFII10, T10YIE, INDPRO를 추가합니다. INDPRO는 2017=100 계절조정 지수이며 나머지는 공식 원래 주기를 유지합니다.
+- FRED 15개 시리즈: 기존 10개에 DEXKOUS, DTWEXBGS, DFII10, T10YIE, INDPRO를 추가합니다. INDPRO는 연준의 2026-11-24 개편에 따른 2022=100 계절조정 지수이며 나머지는 공식 원래 주기를 유지합니다. 기존 2017=100 INDPRO 누적/원본을 `data/fred/vintages/INDPRO-2017-base.json`에 별도 보존하고, 공식 2000년 이후 전 기간을 2022 기준 값으로 다시 수집합니다. 예전 기준 수치와 새 기준 수치는 섞지 않습니다. 공식 변경 근거: https://www.federalreserve.gov/releases/g17/revisions/current/default_rev.htm .
 - 세계은행 은은 `scripts/fetch-worldbank.py`로 공식 Pink Sheet 월별 XLSX의 Silver 열과 단위를 검증합니다. `data/worldbank.json`, `data/worldbank/raw/pink-sheet-monthly.xlsx`를 저장하고 `dist/data/worldbank.json`으로 표시합니다. 기존 월을 보존하며 같은 월은 수정치를 반영합니다. 원본 XLSX는 값이 바뀔 때만 갱신합니다.
-- 매일 FRED 갱신 작업에서 세계은행 파일도 확인하므로 월별 자료 발표 뒤 자동 반영됩니다. 공식 다운로드 주소가 변경되면 수집은 실패하고 기존 공개 자료를 유지합니다.
+- 매일 FRED 갱신 작업에서 세계은행 파일도 확인하므로 월별 자료 발표 뒤 자동 반영됩니다. 공식 다운로드가 HTTP 403 등으로 막히거나 월별 자료가 오래된 경우 자동수집 실패로 표시하고 기존 공개 자료를 유지합니다. 공개 공식 페이지에서 확보한 최신 XLSX가 있다면 로컬에서 `python scripts/fetch-worldbank.py --workbook /path/to/CMO-Historical-Data-Monthly.xlsx`로 동일한 Silver 단위·열·최신월 검증 후 가져올 수 있습니다. 자동 수집 차단을 우회하지 않으며, 다른 은 가격 지표를 몰래 섞지 않습니다.
 
 ### 부분 수집 실패 시 처리
 
