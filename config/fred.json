@@ -118,8 +118,8 @@
       "name": "미국 산업생산",
       "group": "activity",
       "frequency": "M",
-      "unit": "2017년=100",
-      "units": "Index 2017=100",
+      "unit": "2022년=100",
+      "units": "Index 2022=100",
       "adjustment": "SA"
     }
   ]

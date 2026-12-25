@@ -25,3 +25,33 @@ export function spreadCheck(series){
   }
   return {checked,mismatches,latest};
 }
+
+// Revisions cannot be spliced across base years. Only the officially
+// announced INDPRO 2017 -> 2022 rebase is authorized here.
+export function reconcileFredHistory(oldSeries,oldRaw,incoming,incomingRaw,setting){
+  const old=oldSeries||null;
+  const raw=oldRaw||null;
+  const definitionChanged=old&&(old.units!==setting.units||old.frequency!==setting.frequency);
+  if(definitionChanged){
+    const allowed=setting.id==='INDPRO'&&old.id==='INDPRO'&&old.units==='Index 2017=100'&&
+      setting.units==='Index 2022=100'&&old.frequency==='M'&&setting.frequency==='M'&&
+      (old.adjustment||'NSA')==='SA'&&setting.adjustment==='SA';
+    if(!allowed)throw Error(setting.id+': historical series definition changed');
+    if(!raw||raw.metadata?.units!==old.units||raw.metadata?.frequency_short!=='M'||
+       raw.metadata?.id!==old.id||!Array.isArray(raw.observations))throw Error('INDPRO: old vintage metadata missing');
+    const dates=new Map(incoming.map(r=>[r.date,r.value]));
+    if(old.rows.some(r=>!dates.has(r.date)||(r.value!==null&&dates.get(r.date)===null)))
+      throw Error('INDPRO: rebased response does not cover the previous history');
+    // Each existing month must be present on the new base. Never merge old values.
+    return {rows:incoming,observations:incomingRaw,vintage:{series:old,raw}};
+  }
+  if(raw&&raw.metadata?.units!==setting.units)
+    throw Error(setting.id+': inconsistent historical raw units');
+  const older=raw?.observations||[];
+  const oldByDate=new Map(older.map(r=>[r.date,r]));
+  return {
+    rows:mergeFred(old?.rows||[],incoming),
+    observations:mergeFred(older,incomingRaw.map(r=>oldByDate.get(r.date)?.value===r.value?oldByDate.get(r.date):r)),
+    vintage:null
+  };
+}

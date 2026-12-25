@@ -1,5 +1,5 @@
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
-import {normalizeFred,mergeFred,validateFredMetadata,spreadCheck} from './fred-data.mjs';
+import {normalizeFred,reconcileFredHistory,validateFredMetadata,spreadCheck} from './fred-data.mjs';
 const apiKey=process.env.FRED_API_KEY?.trim();
 if(!apiKey)throw Error('Register FRED_API_KEY as a repository Actions secret.');
 const config=JSON.parse(await readFile('config/fred.json','utf8'));
@@ -34,14 +34,21 @@ for(const setting of config.series.filter(s=>s.enabled!==false)){
   const incoming=normalizeFred(result.observations);
   if(!incoming.some(r=>r.value!==null))throw Error(setting.id+': no valid FRED observations');
   const old=previous.series.find(s=>s.id===setting.id);
-  if(old&&(old.units!==setting.units||old.frequency!==setting.frequency))throw Error(setting.id+': historical series definition changed');
-  series.push({...setting,title:meta.title,sourceUrl:'https://fred.stlouisfed.org/series/'+setting.id,rows:mergeFred(old?.rows||[],incoming)});
-  const path='data/fred/raw/'+setting.id+'.json';let older=[];
-  try{older=JSON.parse(await readFile(path,'utf8')).observations;}catch(e){if(e.code!=='ENOENT')throw e;}
-  // FRED's realtime query dates change each day even when values do not.
-  // Keep each unchanged observation's original response, recording revisions only.
-  const oldRaw=new Map(older.map(r=>[r.date,r]));
-  const observations=mergeFred(older,result.observations.map(r=>oldRaw.get(r.date)?.value===r.value?oldRaw.get(r.date):r));
+  const path='data/fred/raw/'+setting.id+'.json';let oldRaw=null;
+  try{oldRaw=JSON.parse(await readFile(path,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
+  const reconciled=reconcileFredHistory(old,oldRaw,incoming,result.observations,setting);
+  series.push({...setting,title:meta.title,sourceUrl:'https://fred.stlouisfed.org/series/'+setting.id,rows:reconciled.rows});
+  if(reconciled.vintage){
+    const vintagePath='data/fred/vintages/INDPRO-2017-base.json';
+    // Keep the original basis and observations as a separately labelled vintage.
+    let existing=null;
+    try{existing=JSON.parse(await readFile(vintagePath,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
+    if(existing&&JSON.stringify(existing)!==JSON.stringify(reconciled.vintage))
+      throw Error('INDPRO: existing 2017 vintage differs; review before migration');
+    if(!existing)files.push([vintagePath,JSON.stringify(reconciled.vintage,null,2)+'\n']);
+    console.log('INDPRO: replacing complete history with official 2022-base observations; preserving 2017 vintage.');
+  }
+  const observations=reconciled.observations;
   const {realtime_start,realtime_end,...definition}=meta;
   files.push([path,JSON.stringify({metadata:definition,observations},null,2)+'\n']);
   console.log(`${setting.id}: ${incoming[0].date} to ${incoming.at(-1).date}, ${incoming.length} observations`);
@@ -51,6 +58,6 @@ const data={version:1,status:'live',updatedAt:changed?new Date().toISOString():p
 const content=JSON.stringify(data,null,2)+'\n';
 files.push(['data/fred.json',content],['dist/data/fred.json',content]);
 // Validate every requested series before changing any archive.
-await mkdir('data/fred/raw',{recursive:true});await mkdir('dist/data',{recursive:true});
+await mkdir('data/fred/raw',{recursive:true});await mkdir('data/fred/vintages',{recursive:true});await mkdir('dist/data',{recursive:true});
 for(const [path,text] of files){await writeFile(path+'.tmp',text);await rename(path+'.tmp',path);}
 console.log(changed?'FRED cumulative archive updated.':'No observation changes; existing FRED archive retained.');

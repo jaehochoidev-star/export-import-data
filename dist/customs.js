@@ -10,13 +10,22 @@ export function seriesFor(data,product,window){
  const values=new Map(rows.map(r=>[r.month,r.values[product]]));
  return rows.map(r=>{const value=r.values[product],previous=values.get(`${Number(r.month.slice(0,4))-1}${r.month.slice(4)}`);return {...r,value,yoy:previous>0?(value/previous-1)*100:null};});
 }
+export function customsStatus(data){
+ const last=[...data.rows].sort((a,b)=>a.month.localeCompare(b.month)||a.window-b.window).at(-1);
+ const c=data.collection;
+ const latest=last?escape(last.month+' '+period[last.window]):'기록 없음';
+ if(!c)return `<p class="update-unknown">자료 기준: ${latest} · 최근 수집 상태 미확인</p>`;
+ const ok=c.state==='success'&&c.currentVerified===true;
+ const label=ok?'최근 수집 정상':c.currentVerified===true?'최신 발표 확인 · 일부 과거 자료 재조회 실패':'갱신 미완료 · 보관 자료 표시 중';
+ return `<div class="update-status ${ok?'update-success':'update-failed'}" role="status"><strong>${label}</strong><p>자료 기준: ${latest} · 확인 대상: ${escape(c.expectedMonth+' '+period[c.expectedWindow])}</p><p>최근 시도: ${escape(c.lastAttemptAt)}${c.failedMonths?.length?' · 미수집 월: '+escape(c.failedMonths.join(', ')):''}</p></div>`;
+}
 export async function mountCustoms(root){
  try{
   const response=await fetch('./data/customs.json');if(!response.ok)throw Error('데이터를 불러오지 못했습니다.');
   const data=await response.json();
   if(data.status!=='live'||!data.rows.length){root.innerHTML='<div class="panel"><h2>관세청 자료 연결 준비 중</h2><p>공식 API 인증이 완료되면 주요 10대 품목의 누적 수출액과 전년 동기 대비 그래프가 이곳에 표시됩니다.</p></div>';return;}
   const board=signalBoard(data);
-  root.innerHTML=renderSignalBoard(board)+`<dialog class="signal-dialog" aria-labelledby="signal-detail-title"><div class="signal-dialog-head"><h2 id="signal-detail-title"></h2><button type="button" class="signal-close">닫기 ×</button></div><div class="signal-detail-body"></div></dialog>`;
+  root.innerHTML=customsStatus(data)+renderSignalBoard(board)+`<dialog class="signal-dialog" aria-labelledby="signal-detail-title"><div class="signal-dialog-head"><h2 id="signal-detail-title"></h2><button type="button" class="signal-close">닫기 ×</button></div><div class="signal-detail-body"></div></dialog>`;
   const dialog=root.querySelector('dialog');
   root.querySelector('.signal-close').addEventListener('click',()=>dialog.close());
   root.querySelector('.signal-table tbody').addEventListener('click',event=>{

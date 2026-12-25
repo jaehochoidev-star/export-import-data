@@ -52,3 +52,43 @@ test('World Bank silver renders alongside all 15 FRED series with distinct sourc
  assert.doesNotThrow(()=>validateFredMetadata({id:'INDPRO',frequency_short:'M',units:setting.units,seasonal_adjustment_short:'SA'},setting));
  assert.throws(()=>validateFredMetadata({id:'INDPRO',frequency_short:'M',units:setting.units,seasonal_adjustment_short:'NSA'},setting));
 });
+
+test('INDPRO 2017 to 2022 base migration replaces the whole series and keeps an isolated vintage',async()=>{
+ const {reconcileFredHistory}=await import('../scripts/fred-data.mjs');
+ const setting={id:'INDPRO',frequency:'M',units:'Index 2022=100',adjustment:'SA'};
+ const old={id:'INDPRO',frequency:'M',units:'Index 2017=100',adjustment:'SA',rows:[{date:'2026-01-01',value:110},{date:'2026-02-01',value:111}]};
+ const raw={metadata:{id:'INDPRO',frequency_short:'M',units:old.units},observations:old.rows.map(r=>({...r,value:String(r.value)}))};
+ const newRaw=[{date:'2026-01-01',value:'100'},{date:'2026-02-01',value:'101'},{date:'2026-03-01',value:'102'}];
+ const rows=normalizeFred(newRaw), result=reconcileFredHistory(old,raw,rows,newRaw,setting);
+ assert.deepEqual(result.rows,rows);assert.deepEqual(result.observations,newRaw);
+ assert.deepEqual(result.vintage,{series:old,raw});assert.equal(old.rows[0].value,110);
+ assert.throws(()=>reconcileFredHistory(old,raw,rows.slice(1),newRaw.slice(1),setting),/does not cover/);
+ assert.throws(()=>reconcileFredHistory(old,raw,rows,newRaw,{...setting,units:'Some other index'}),/definition changed/);
+ assert.throws(()=>reconcileFredHistory(old,null,rows,newRaw,setting),/vintage metadata missing/);
+ assert.doesNotThrow(()=>validateFredMetadata({id:'INDPRO',frequency_short:'M',units:'Index 2022=100',seasonal_adjustment_short:'SA'},setting));
+});
+
+test('FRED collector end-to-end commits the complete new base and archived old vintage with mocked API',async()=>{
+ const {mkdtemp,mkdir,writeFile,rm}=await import('node:fs/promises');
+ const {tmpdir}=await import('node:os');const {join,resolve}=await import('node:path');const {spawnSync}=await import('node:child_process');
+ const root=await mkdtemp(join(tmpdir(),'fred-rebase-'));
+ try{
+  for(const dir of ['config','data/fred/raw','dist/data'])await mkdir(join(root,dir),{recursive:true});
+  const config=JSON.parse(await readFile('config/fred.json','utf8'));
+  const settings=config.series.filter(s=>['DGS2','DGS10','T10Y2Y','INDPRO'].includes(s.id));
+  await writeFile(join(root,'config/fred.json'),JSON.stringify({...config,series:settings}));
+  const old={id:'INDPRO',frequency:'M',units:'Index 2017=100',adjustment:'SA',rows:[{date:'2000-01-01',value:110},{date:'2000-02-01',value:111}]};
+  const raw={metadata:{id:'INDPRO',frequency_short:'M',units:old.units},observations:old.rows.map(r=>({...r,value:String(r.value)}))};
+  await writeFile(join(root,'data/fred.json'),JSON.stringify({series:[old]}));
+  await writeFile(join(root,'data/fred/raw/INDPRO.json'),JSON.stringify(raw));
+  const mock=join(root,'mock.mjs');
+  await writeFile(mock,`globalThis.setTimeout=(f)=>{queueMicrotask(f);return 0};globalThis.fetch=async url=>{const id=url.searchParams.get('series_id'),settings=${JSON.stringify(settings)};const s=settings.find(x=>x.id===id);if(!s)throw Error('Unknown id');const values={DGS2:'3',DGS10:'4',T10Y2Y:'1',INDPRO:'100'};const rows=[{date:'2000-01-01',value:values[id]},{date:'2000-02-01',value:values[id]}];return {ok:true,status:200,json:async()=>url.pathname.endsWith('/observations')?{count:2,observations:rows}:{seriess:[{id,title:id,frequency_short:s.frequency,units:s.units,seasonal_adjustment_short:s.adjustment||'NSA'}]}}};`);
+  const r=spawnSync(process.execPath,['--import',mock,resolve('scripts/fetch-fred.mjs')],{cwd:root,env:{...process.env,FRED_API_KEY:'offline-placeholder'},encoding:'utf8',timeout:20000});
+  assert.equal(r.status,0,r.stderr);
+  const result=JSON.parse(await readFile(join(root,'data/fred.json'),'utf8'));
+  assert.equal(result.series.find(s=>s.id==='INDPRO').units,'Index 2022=100');
+  assert.deepEqual(result.series.find(s=>s.id==='INDPRO').rows,[{date:'2000-01-01',value:100},{date:'2000-02-01',value:100}]);
+  assert.deepEqual(JSON.parse(await readFile(join(root,'data/fred/vintages/INDPRO-2017-base.json'),'utf8')),{series:old,raw});
+  assert.equal(await readFile(join(root,'dist/data/fred.json'),'utf8'),await readFile(join(root,'data/fred.json'),'utf8'));
+ }finally{await rm(root,{recursive:true,force:true});}
+});
