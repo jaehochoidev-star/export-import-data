@@ -1,8 +1,8 @@
 name: Update FRED and publish
 on:
   schedule:
-    # Daily 10:00 Korea time; retain original daily/monthly frequencies.
-    - cron: '0 1 * * *'
+    # Weekdays 10:00 Korea time.
+    - cron: '0 1 * * 1-5'
   workflow_dispatch:
 permissions:
   contents: write

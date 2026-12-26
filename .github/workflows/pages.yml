@@ -3,10 +3,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # UTC 01:00 = Korea 10:00. On the 2nd, update both sources.
-    - cron: '0 1 2 * *'
-    # On the 12th and 22nd, update Customs only (after ten-day releases).
-    - cron: '0 1 12,22 * *'
+    # Weekday-only check at 10:00 KST. Collect on 2/12/22 or the following Monday.
+    - cron: '0 1 * * 1-5'
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,7 +14,38 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  collection_date:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.plan.outputs.deploy }}
+      monthly: ${{ steps.plan.outputs.monthly }}
+      customs: ${{ steps.plan.outputs.customs }}
+    steps:
+      - name: Check Korean weekday and release dates
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from datetime import datetime, timedelta, timezone
+          today = datetime.now(timezone(timedelta(hours=9))).date()
+          event = os.environ["EVENT_NAME"]
+          def due(day):
+              target = today.replace(day=day)
+              if target.weekday() >= 5:
+                  target += timedelta(days=7-target.weekday())
+              return today == target and today.weekday() < 5
+          monthly = event == "workflow_dispatch" or (event == "schedule" and due(2))
+          customs = event == "workflow_dispatch" or (event == "schedule" and any(due(day) for day in (2,12,22)))
+          deploy = event == "push" or monthly or customs
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              for key, value in (("deploy",deploy),("monthly",monthly),("customs",customs)):
+                  f.write(f"{key}={str(value).lower()}\n")
+          PY
   deploy:
+    needs: collection_date
+    if: needs.collection_date.outputs.deploy == 'true'
     runs-on: windows-latest
     defaults:
       run:
@@ -37,11 +66,11 @@ jobs:
           python-version: '3.12'
       - name: Install PDF reader
         run: python -m pip install -r requirements.txt
-      - name: Update ministry monthly data (2nd, 10 AM Korea)
-        if: github.event_name != 'push' && (github.event_name != 'schedule' || github.event.schedule == '0 1 2 * *')
+      - name: Update ministry monthly data (2nd or following weekday)
+        if: needs.collection_date.outputs.monthly == 'true'
         run: python scripts/update-monthly.py
-      - name: Update Customs ten-day data (2nd, 12th, 22nd, 10 AM Korea)
-        if: github.event_name != 'push'
+      - name: Update Customs ten-day data (2nd, 12th, 22nd or following weekday)
+        if: needs.collection_date.outputs.customs == 'true'
         env:
           CUSTOMS_API_KEY: ${{ secrets.CUSTOMS_API_KEY }}
         run: |
