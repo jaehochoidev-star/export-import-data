@@ -3,14 +3,14 @@
     "id": "DEXKOUS",
     "title": "South Korean Won to U.S. Dollar Spot Exchange Rate",
     "observation_start": "1981-04-13",
-    "observation_end": "2026-12-11",
+    "observation_end": "2026-12-18",
     "frequency": "Daily",
     "frequency_short": "D",
     "units": "South Korean Won to One U.S. Dollar",
     "units_short": "South Korean Won to  1 U.S. $",
     "seasonal_adjustment": "Not Seasonally Adjusted",
     "seasonal_adjustment_short": "NSA",
-    "last_updated": "2026-12-14 15:16:36-06",
+    "last_updated": "2026-12-21 15:16:52-06",
     "popularity": 67,
     "notes": "data source (https://www.federalreserve.gov/apps/ContactUs/feedback.aspx?refurl=/releases/h10/%). For questions on FRED functionality, please contact us here (https://fred.stlouisfed.org/contactus/).</p>"
   },
@@ -42194,6 +42194,36 @@
       "realtime_end": "2026-12-15",
       "date": "2026-12-11",
       "value": "1325.28"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-14",
+      "value": "1324.03"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-15",
+      "value": "1340.51"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-16",
+      "value": "1356.94"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-17",
+      "value": "1343.68"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-18",
+      "value": "1341.06"
     }
   ]
 }

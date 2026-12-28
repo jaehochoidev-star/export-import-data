@@ -3,14 +3,14 @@
     "id": "DCOILBRENTEU",
     "title": "Crude Oil Prices: Brent - Europe",
     "observation_start": "1987-05-20",
-    "observation_end": "2026-12-08",
+    "observation_end": "2026-12-22",
     "frequency": "Daily",
     "frequency_short": "D",
     "units": "Dollars per Barrel",
     "units_short": "$ per Barrel",
     "seasonal_adjustment": "Not Seasonally Adjusted",
     "seasonal_adjustment_short": "NSA",
-    "last_updated": "2026-12-09 12:17:29-06",
+    "last_updated": "2026-12-23 12:18:28-06",
     "popularity": 81,
     "notes": "Definitions, Sources and Explanatory Notes (http://www.eia.doe.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp)"
   },
@@ -42176,6 +42176,66 @@
       "realtime_end": "2026-12-10",
       "date": "2026-12-08",
       "value": "101.36"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-09",
+      "value": "95.7"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-10",
+      "value": "90.83"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-11",
+      "value": "84.37"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-14",
+      "value": "84.28"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-15",
+      "value": "83.33"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-16",
+      "value": "85.39"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-17",
+      "value": "92.59"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-18",
+      "value": "90.39"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-21",
+      "value": "92.01"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-22",
+      "value": "93.05"
     }
   ]
 }

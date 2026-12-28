@@ -3,14 +3,14 @@
     "id": "T10YIE",
     "title": "10-Year Breakeven Inflation Rate",
     "observation_start": "2003-01-02",
-    "observation_end": "2026-12-14",
+    "observation_end": "2026-12-24",
     "frequency": "Daily",
     "frequency_short": "D",
     "units": "Percent",
     "units_short": "%",
     "seasonal_adjustment": "Not Seasonally Adjusted",
     "seasonal_adjustment_short": "NSA",
-    "last_updated": "2026-12-14 16:03:00-06",
+    "last_updated": "2026-12-24 16:03:36-06",
     "popularity": 89,
     "notes": "The breakeven inflation rate represents a measure of expected inflation derived from 10-Year Treasury Constant Maturity Securities (DGS10 (https://fred.stlouisfed.org/series/DGS10)) and 10-Year Treasury Inflation-Indexed Constant Maturity Securities (DFII10 (https://fred.stlouisfed.org/series/DFII10)). The latest value implies what market participants expect inflation to be in the next 10 years, on average.\r\nStarting with the update on June 21, 2019, the Treasury bond data used in calculating interest rate spreads is obtained directly from the U.S. Treasury Department (https://www.treasury.gov/resource-center/data-chart-center/interest-rates/Pages/TextView.aspx?data=yield)."
   },
@@ -37502,6 +37502,54 @@
       "realtime_end": "2026-12-15",
       "date": "2026-12-14",
       "value": "2.08"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-15",
+      "value": "2.07"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-16",
+      "value": "2.09"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-17",
+      "value": "2.13"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-18",
+      "value": "2.14"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-21",
+      "value": "2.15"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-22",
+      "value": "2.16"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-23",
+      "value": "2.17"
+    },
+    {
+      "realtime_start": "2026-12-28",
+      "realtime_end": "2026-12-28",
+      "date": "2026-12-24",
+      "value": "2.17"
     }
   ]
 }

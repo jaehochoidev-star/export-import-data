@@ -3,14 +3,14 @@
     "id": "DTWEXBGS",
     "title": "Nominal Broad U.S. Dollar Index",
     "observation_start": "2006-01-02",
-    "observation_end": "2026-12-11",
+    "observation_end": "2026-12-18",
     "frequency": "Daily",
     "frequency_short": "D",
     "units": "Index Jan 2006=100",
     "units_short": "Index Jan 2006=100",
     "seasonal_adjustment": "Not Seasonally Adjusted",
     "seasonal_adjustment_short": "NSA",
-    "last_updated": "2026-12-14 15:17:05-06",
+    "last_updated": "2026-12-21 15:17:06-06",
     "popularity": 81,
     "notes": "data source (https://www.federalreserve.gov/apps/ContactUs/feedback.aspx?refurl=/releases/h10/%). For questions on FRED functionality, please contact us here (https://fred.stlouisfed.org/contactus/).</p>"
   },
@@ -32804,6 +32804,36 @@
       "realtime_end": "2026-12-15",
       "date": "2026-12-11",
       "value": "125.1602"
+    },
+    {
+      "realtime_start": "2026-12-23",
+      "realtime_end": "2026-12-23",
+      "date": "2026-12-14",
+      "value": "125.5745"
+    },
+    {
+      "realtime_start": "2026-12-23",
+      "realtime_end": "2026-12-23",
+      "date": "2026-12-15",
+      "value": "125.573"
+    },
+    {
+      "realtime_start": "2026-12-23",
+      "realtime_end": "2026-12-23",
+      "date": "2026-12-16",
+      "value": "126.1337"
+    },
+    {
+      "realtime_start": "2026-12-23",
+      "realtime_end": "2026-12-23",
+      "date": "2026-12-17",
+      "value": "125.7824"
+    },
+    {
+      "realtime_start": "2026-12-23",
+      "realtime_end": "2026-12-23",
+      "date": "2026-12-18",
+      "value": "125.8799"
     }
   ]
 }
