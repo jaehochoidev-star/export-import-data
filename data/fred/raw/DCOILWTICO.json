@@ -3,14 +3,14 @@
     "id": "DCOILWTICO",
     "title": "Crude Oil Prices: West Texas Intermediate (WTI) - Cushing, Oklahoma",
     "observation_start": "1986-01-02",
-    "observation_end": "2026-12-22",
+    "observation_end": "2026-12-29",
     "frequency": "Daily",
     "frequency_short": "D",
     "units": "Dollars per Barrel",
     "units_short": "$ per Barrel",
     "seasonal_adjustment": "Not Seasonally Adjusted",
     "seasonal_adjustment_short": "NSA",
-    "last_updated": "2026-12-23 12:18:28-06",
+    "last_updated": "2026-12-30 12:18:30-06",
     "popularity": 83,
     "notes": "Definitions, Sources and Explanatory Notes (http://www.eia.doe.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp)"
   },
@@ -42236,6 +42236,36 @@
       "realtime_end": "2026-12-23",
       "date": "2026-12-22",
       "value": "86.64"
+    },
+    {
+      "realtime_start": "2026-12-31",
+      "realtime_end": "2026-12-31",
+      "date": "2026-12-23",
+      "value": "84.02"
+    },
+    {
+      "realtime_start": "2026-12-31",
+      "realtime_end": "2026-12-31",
+      "date": "2026-12-24",
+      "value": "83.18"
+    },
+    {
+      "realtime_start": "2026-12-31",
+      "realtime_end": "2026-12-31",
+      "date": "2026-12-25",
+      "value": "."
+    },
+    {
+      "realtime_start": "2026-12-31",
+      "realtime_end": "2026-12-31",
+      "date": "2026-12-28",
+      "value": "82.42"
+    },
+    {
+      "realtime_start": "2026-12-31",
+      "realtime_end": "2026-12-31",
+      "date": "2026-12-29",
+      "value": "80.9"
     }
   ]
 }
